@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: white;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+
+      h1 {
+        margin-bottom: 30px;
+        color: #333;
+        font-size: 28px;
+        text-align: center;
+      }
+
+      form {
+        background: white;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        border: 1px solid black;
+        width: 100%;
+        max-width: 400px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #333;
+        font-size: 14px;
+      }
+
+      input {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 24px;
+        border: 1px solid black;
+        border-radius: 6px;
+        font-size: 14px;
+        transition: border-color 0.3s;
+      }
+
+      input:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 8px rgba(102, 126, 234, 0.2);
+      }
+
+      input::placeholder {
+        color: #999;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>STUDENT REGISTRATION FORM</h1>
+    <form>
+      <label>Name</label>
+      <br />
+      <input type='text' placeholder="Jane Mary">
+      <br />
+      <label>Email</label>
+      <br />
+      <input type="email" placeholder="example@gmail.com">
+      <br />
+      <label>Emergency contact</label>
+      <br />
+      <input type="number" placeholder="112">
+    </form>
+  </body>
+</html>

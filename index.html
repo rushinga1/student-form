@@ -65,22 +65,75 @@
       input::placeholder {
         color: #999;
       }
+
+      button {
+        width: 100%;
+        padding: 12px;
+        background-color: #667eea;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.3s;
+      }
+
+      button:hover {
+        background-color: #5568d3;
+      }
+
+      button:active {
+        background-color: #445ab8;
+      }
     </style>
   </head>
   <body>
     <h1>STUDENT REGISTRATION FORM</h1>
-    <form>
+    <form id="registrationForm">
       <label>Name</label>
       <br />
-      <input type='text' placeholder="Jane Mary">
+      <input type='text' id="name" placeholder="Jane Mary">
       <br />
       <label>Email</label>
       <br />
-      <input type="email" placeholder="example@gmail.com">
+      <input type="email" id="email" placeholder="example@gmail.com">
       <br />
       <label>Emergency contact</label>
       <br />
-      <input type="number" placeholder="112">
+      <input type="number" id="emergency" placeholder="112">
+      <br />
+      <button type="button" id="saveBtn">Save to Local Storage</button>
     </form>
+
+    <script>
+      const form = document.getElementById('registrationForm');
+      const nameInput = document.getElementById('name');
+      const emailInput = document.getElementById('email');
+      const emergencyInput = document.getElementById('emergency');
+      const saveBtn = document.getElementById('saveBtn');
+
+      // Load data from local storage on page load
+      window.addEventListener('load', () => {
+        const savedData = localStorage.getItem('studentData');
+        if (savedData) {
+          const data = JSON.parse(savedData);
+          nameInput.value = data.name || '';
+          emailInput.value = data.email || '';
+          emergencyInput.value = data.emergency || '';
+        }
+      });
+
+      // Save data to local storage when button is clicked
+      saveBtn.addEventListener('click', () => {
+        const data = {
+          name: nameInput.value,
+          email: emailInput.value,
+          emergency: emergencyInput.value
+        };
+        localStorage.setItem('studentData', JSON.stringify(data));
+        alert('Data saved to local storage!');
+      });
+    </script>
   </body>
 </html>
